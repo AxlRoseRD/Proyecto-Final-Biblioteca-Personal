@@ -1,0 +1,48 @@
+## Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+*.cache
+*.log
+
+## .NET / MSBuild / NuGet
+[Bb]in/
+[Oo]bj/
+[Ll]ogs/
+[Tt]est[Rr]esults/
+artifacts/
+packages/
+*.nupkg
+*.snupkg
+
+## Visual Studio generated files
+Generated\ Files/
+
+## .NET MAUI build outputs and packages
+*.apk
+*.aab
+*.ipa
+*.appx
+*.msix
+*.appxbundle
+*.msixbundle
+*.dSYM/
+
+## IDEs / operating systems
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+## Local environment files / secrets
+.env
+.env.*
+!.env.example
+secrets.json
+
+## Optional local publishing output
+publish/
+**/Configuration/ApiSettings.cs

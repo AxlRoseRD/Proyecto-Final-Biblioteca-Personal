@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ProyectoFinal_BibliotecaPersonal.Views.StatisticsPage"
+    Title="Estadísticas"
+    Style="{StaticResource PageStyle}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20"
+                             Spacing="18">
+
+            <!-- ENCABEZADO -->
+            <VerticalStackLayout Spacing="5">
+
+                <Label Text="Estadísticas de lectura"
+                       Style="{StaticResource TitleStyle}" />
+
+                <Label Text="Descubre cómo avanza tu biblioteca."
+                       Style="{StaticResource CaptionStyle}" />
+
+            </VerticalStackLayout>
+
+            <!-- CARGA -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}"
+                               HorizontalOptions="Center" />
+
+            <Label Text="{Binding ErrorMessage}"
+                   Style="{StaticResource CaptionStyle}"
+                   HorizontalTextAlignment="Center" />
+
+            <!-- TARJETAS DE RESUMEN -->
+            <Grid ColumnDefinitions="*,*"
+                  RowDefinitions="Auto,Auto"
+                  ColumnSpacing="12"
+                  RowSpacing="12">
+
+                <!-- Total de libros -->
+                <Frame Grid.Row="0"
+                       Grid.Column="0"
+                       Style="{StaticResource CardStyle}">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="📚"
+                               FontSize="28" />
+
+                        <Label Text="{Binding TotalBooks}"
+                               Style="{StaticResource TitleStyle}" />
+
+                        <Label Text="Libros totales"
+                               Style="{StaticResource CaptionStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <!-- Libros leídos -->
+                <Frame Grid.Row="0"
+                       Grid.Column="1"
+                       Style="{StaticResource CardStyle}">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="✅"
+                               FontSize="28" />
+
+                        <Label Text="{Binding ReadBooks}"
+                               Style="{StaticResource TitleStyle}" />
+
+                        <Label Text="Libros leídos"
+                               Style="{StaticResource CaptionStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <!-- Pendientes -->
+                <Frame Grid.Row="1"
+                       Grid.Column="0"
+                       Style="{StaticResource CardStyle}">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="📖"
+                               FontSize="28" />
+
+                        <Label Text="{Binding UnreadBooks}"
+                               Style="{StaticResource TitleStyle}" />
+
+                        <Label Text="Pendientes"
+                               Style="{StaticResource CaptionStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+                <!-- Páginas leídas -->
+                <Frame Grid.Row="1"
+                       Grid.Column="1"
+                       Style="{StaticResource CardStyle}">
+
+                    <VerticalStackLayout Spacing="6">
+
+                        <Label Text="📄"
+                               FontSize="28" />
+
+                        <Label Text="{Binding TotalPagesRead}"
+                               Style="{StaticResource TitleStyle}" />
+
+                        <Label Text="Páginas leídas"
+                               Style="{StaticResource CaptionStyle}" />
+
+                    </VerticalStackLayout>
+
+                </Frame>
+
+            </Grid>
+
+            <!-- PROGRESO DE LECTURA -->
+            <Frame Style="{StaticResource CardStyle}">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="📊 Progreso de lectura"
+                           Style="{StaticResource SubtitleStyle}" />
+
+                    <Label Text="{Binding ReadPercentage,
+                                   StringFormat='Completado: {0:F1}%'}"
+                           Style="{StaticResource CaptionStyle}" />
+
+                    <GraphicsView
+                        Drawable="{Binding ReadingProgressChart}"
+                        HeightRequest="90" />
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- DISTRIBUCIÓN POR GÉNERO -->
+            <Frame Style="{StaticResource CardStyle}">
+
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="📚 Libros por género"
+                           Style="{StaticResource SubtitleStyle}" />
+
+                    <GraphicsView
+                        Drawable="{Binding GenreDistributionChart}"
+                        HeightRequest="240" />
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- CALIFICACIÓN PROMEDIO -->
+            <Frame Style="{StaticResource CardStyle}">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label Text="⭐ Calificación promedio"
+                           Style="{StaticResource SubtitleStyle}" />
+
+                    <Label Text="{Binding AverageRatingText}"
+                           Style="{StaticResource TitleStyle}" />
+
+                </VerticalStackLayout>
+
+            </Frame>
+
+            <!-- ACTUALIZAR -->
+            <Button Text="Actualizar estadísticas"
+                    Command="{Binding RefreshStatisticsCommand}"
+                    Style="{StaticResource PrimaryButtonStyle}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

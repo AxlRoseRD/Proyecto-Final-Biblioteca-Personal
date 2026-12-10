@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="ProyectoFinal_BibliotecaPersonal.Views.StartupPage">
+
+    <Grid Padding="30">
+        <VerticalStackLayout
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Spacing="18">
+
+            <Label
+                Text="Mi Biblioteca Personal"
+                FontSize="28"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center" />
+
+            <ActivityIndicator
+                x:Name="LoadingIndicator"
+                IsRunning="False"
+                IsVisible="False"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="StatusLabel"
+                Text="Preparando tu biblioteca..."
+                HorizontalTextAlignment="Center"
+                FontSize="14" />
+
+            <Button
+                x:Name="RetryButton"
+                Text="Reintentar"
+                IsVisible="False"
+                Clicked="OnRetryClicked" />
+
+        </VerticalStackLayout>
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Shell
+    x:Class="ProyectoFinal_BibliotecaPersonal.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:ProyectoFinal_BibliotecaPersonal.Views"
+    Title="Mi Biblioteca"
+    Style="{StaticResource ShellBarStyle}">
+
+    <!-- Biblioteca personal -->
+    <FlyoutItem
+        Title="Mi Biblioteca"
+        FlyoutIcon="library.svg">
+
+        <ShellContent
+            x:Name="LibraryShellContent"
+            Title="Mi Biblioteca"
+            Route="library"
+            ContentTemplate="{DataTemplate views:LibraryPage}" />
+
+    </FlyoutItem>
+
+    <!-- Busqueda de libros -->
+    <FlyoutItem
+        Title="Buscar Libros"
+        FlyoutIcon="search.svg">
+
+        <ShellContent
+            x:Name="SearchShellContent"
+            Title="Buscar Libros"
+            Route="search"
+            ContentTemplate="{DataTemplate views:SearchPage}" />
+    </FlyoutItem>
+
+    <!-- Estadísticas -->
+    <FlyoutItem
+    Title="Estadísticas"
+    FlyoutIcon="statistics.svg">
+
+        <ShellContent
+        x:Name="StatisticsShellContent"
+        Title="Estadísticas"
+        Route="statistics"
+        ContentTemplate="{DataTemplate views:StatisticsPage}" />
+
+    </FlyoutItem>
+
+</Shell>
